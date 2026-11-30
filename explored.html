@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorations &amp; Prototypes | Venkatesh Ammireddy — UX Creative Director &amp; AI UX Architect</title>
+  <meta name="description"
+    content="Interactive R&amp;D, local AI interfaces, generative canvas workflows, and real-time telemetry architectures crafted by Venkatesh Ammireddy. Complete with video walkthroughs and interface blueprints." />
+  <meta name="keywords"
+    content="Venkatesh Ammireddy, UX Architect, Design Explorations, AI Prototypes, Local AI, Agentic UX, Vector Studio, Data Visualization, Spatial Audio, Design Systems" />
+  <meta name="author" content="Venkatesh Ammireddy" />
+  <link rel="canonical" href="https://venkateshcreations.github.io/portfolio/explored.html" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://venkateshcreations.github.io/portfolio/explored.html" />
+  <meta property="og:title" content="Explorations &amp; Prototypes | Venkatesh Ammireddy" />
+  <meta property="og:description"
+    content="Interactive R&amp;D, local AI interfaces, generative canvas workflows, and real-time telemetry architectures." />
+  <meta property="og:image" content="https://venkateshcreations.github.io/portfolio/explored/1/local_ai_desktop.png" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://venkateshcreations.github.io/portfolio/explored.html" />
+  <meta property="twitter:title" content="Explorations &amp; Prototypes | Venkatesh Ammireddy" />
+  <meta property="twitter:description"
+    content="Interactive R&amp;D, local AI interfaces, generative canvas workflows, and real-time telemetry architectures." />
+  <meta property="twitter:image" content="https://venkateshcreations.github.io/portfolio/explored/1/local_ai_desktop.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css?v=65" />
+  <link rel="stylesheet" href="assistant/garuda-assistant.css?v=7" />
+</head>
+
+<body class="explored-page">
+
+  <!-- ─── NAVIGATION ─── -->
+  <header id="header" class="header">
+    <nav class="nav container">
+      <a href="index.html#home" class="nav-logo" aria-label="Venkatesh Ammireddy Home">
+        <span class="logo-text">VA</span>
+        <span class="logo-dot"></span>
+      </a>
+
+      <div class="nav-dock-wrap">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home" class="nav-link" data-section="home">Home</a></li>
+          <li><a href="index.html#about" class="nav-link" data-section="about">About Me</a></li>
+          <li><a href="index.html#tools" class="nav-link" data-section="tools">Tools</a></li>
+          <li><a href="index.html#workstation" class="nav-link" data-section="workstation">Infrastructure</a></li>
+          <li class="nav-dropdown" id="opensourceDropdown">
+            <a href="javascript:void(0)" class="nav-link dropdown-toggle" id="opensourceToggle" aria-haspopup="true" aria-expanded="false">
+              <span>Opensource</span>
+              <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">Ecosystem &amp; Suites</li>
+              <li><a href="https://venkateshcreations.github.io/VC-Canvas/" target="_blank" rel="noopener noreferrer" class="dropdown-item"><span>VC-Canvas Studio</span><span class="dropdown-tag">Suite</span></a></li>
+              <li><a href="https://venkateshcreations.github.io/VC-Record/" target="_blank" rel="noopener noreferrer" class="dropdown-item"><span>VC-Record</span></a></li>
+              <li><a href="https://venkateshcreations.github.io/VC-Draw/" target="_blank" rel="noopener noreferrer" class="dropdown-item"><span>VC-Draw</span></a></li>
+              <li><a href="https://venkateshcreations.github.io/portfolio/Garuda_Intelligence.html" target="_blank" rel="noopener noreferrer" class="dropdown-item"><span>Garuda AI Orchestrator</span></a></li>
+              <li><a href="https://venkateshcreations.github.io/disc-ai/" target="_blank" rel="noopener noreferrer" class="dropdown-item"><span>Disc-AI</span></a></li>
+              <li class="dropdown-divider"></li>
+              <li><a href="https://venkateshcreations.github.io/portfolio/portfolio.html#sec-opensource" target="_blank" rel="noopener noreferrer" class="dropdown-item dropdown-more"><span>All Labs &amp; Tools →</span></a></li>
+            </ul>
+          </li>
+          <li><a href="explored.html" class="nav-link active" data-section="explored">Explored</a></li>
+          <li><a href="index.html#portfolio" class="nav-link" data-section="portfolio">Showcase</a></li>
+          <li><a href="index.html#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Digital Resume Header Button -->
+        <a href="resume.html" target="_blank" rel="noopener noreferrer" class="header-resume-btn" title="View Digital Resume" aria-label="Digital Resume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span class="header-resume-text">Resume</span>
+        </a>
+
+        <!-- Mobile / WhatsApp Pill -->
+        <a href="tel:+919030436110" class="nav-phone hide-mobile" title="Call or WhatsApp: +91 90304 36110" aria-label="Call or WhatsApp Venkatesh Ammireddy">
+          <div class="phone-icons-wrap">
+            <svg class="phone-ico-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+            <svg class="phone-ico-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+              </path>
+            </svg>
+          </div>
+          <span class="phone-text">+91 90304 36110</span>
+        </a>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon sun">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </span>
+          <span class="theme-icon moon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section class="explored-hero">
+    <div class="container explored-hero-inner">
+      <div class="explored-badge">
+        <span class="logo-dot"></span>
+        <span>Interactive R&amp;D • Live Prototypes</span>
+      </div>
+      <h1 class="explored-title">Design Explorations &amp; Prototypes</h1>
+      <p class="explored-desc">
+        A dedicated laboratory of hands-on UX architecture, local AI operating models, generative vector engines, and real-time telemetry systems. Every exploration is documented with a full interactive video walkthrough and high-resolution blueprint.
+      </p>
+
+      <!-- Stats Pill Row -->
+      <div class="explored-stats">
+        <div class="exp-stat-pill">
+          <span class="exp-stat-val">8</span> Active Explorations
+        </div>
+        <div class="exp-stat-pill">
+          <span class="exp-stat-val">100%</span> Video Documented
+        </div>
+        <div class="exp-stat-pill">
+          <span class="exp-stat-val">Local AI</span> &amp; Offline LLMs
+        </div>
+        <div class="exp-stat-pill">
+          <span class="exp-stat-val">Future-Ready</span> Architecture
+        </div>
+      </div>
+
+      <!-- Controls: Search & Category Chips -->
+      <div class="explored-controls-wrap">
+        <!-- Search Input -->
+        <div class="exp-search-box">
+          <svg class="exp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="expSearchInput" class="exp-search-input"
+            placeholder="Search explorations by name, architecture, tech stack..." autocomplete="off" />
+          <button id="expSearchClear" class="exp-search-clear" aria-label="Clear search">✕</button>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="exp-filter-chips" id="expFilterChips">
+          <button class="exp-chip active" data-filter="all">
+            <span>All Explorations</span>
+            <span class="exp-chip-count" id="countAll">8</span>
+          </button>
+          <button class="exp-chip" data-filter="local-ai">
+            <span>Local AI &amp; Agents</span>
+            <span class="exp-chip-count">3</span>
+          </button>
+          <button class="exp-chip" data-filter="creative-tools">
+            <span>Creative Suites &amp; Canvas</span>
+            <span class="exp-chip-count">3</span>
+          </button>
+          <button class="exp-chip" data-filter="data-viz">
+            <span>Data Visualization</span>
+            <span class="exp-chip-count">1</span>
+          </button>
+          <button class="exp-chip" data-filter="spatial-audio">
+            <span>Spatial Audio</span>
+            <span class="exp-chip-count">1</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EXPLORATIONS GRID SECTION ─── -->
+  <main class="container">
+    <div class="exp-results-bar">
+      <span id="expResultText">Showing all 8 explorations</span>
+      <span id="expActiveFilterBadge" style="display: none; font-size: 0.78rem; color: var(--blue-light);"></span>
+    </div>
+
+    <div class="explorations-grid" id="explorationsGrid">
+      <!-- Injected dynamically by JavaScript below -->
+    </div>
+  </main>
+
+  <!-- ─── CINEMATIC THEATER LIGHTBOX MODAL ─── -->
+  <div id="theaterModal" class="theater-modal" role="dialog" aria-modal="true" aria-labelledby="theaterTitle">
+    <div class="theater-dialog">
+      <div class="theater-header">
+        <div class="theater-title-wrap">
+          <span class="theater-idx" id="theaterIdx">#01</span>
+          <h2 class="theater-title" id="theaterTitle">Exploration Walkthrough</h2>
+        </div>
+        <button class="theater-close-btn" id="theaterCloseBtn" aria-label="Close theater mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="theater-video-frame">
+        <iframe id="theaterIframe" src="" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Exploration Video Walkthrough"></iframe>
+      </div>
+
+      <div class="theater-footer">
+        <div class="theater-nav-group">
+          <button class="theater-nav-btn" id="theaterPrevBtn" aria-label="Previous exploration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Previous</span>
+          </button>
+          <button class="theater-nav-btn" id="theaterNextBtn" aria-label="Next exploration">
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <a id="theaterDriveLink" href="" target="_blank" rel="noopener noreferrer" class="exp-btn-ghost" title="Open source video on Google Drive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Open in Google Drive</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── IMAGE LIGHTBOX MODAL ─── -->
+  <div id="imageLightboxModal" class="image-lightbox" role="dialog" aria-modal="true">
+    <div class="image-lightbox-content">
+      <button class="theater-close-btn" id="imgLightboxClose" style="position: absolute; top: -48px; right: 0;" aria-label="Close image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="imageLightboxImg" src="" alt="Exploration High-Resolution Poster" class="image-lightbox-img" />
+      <p id="imageLightboxCaption" class="image-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="section-divider"></div>
+    <div class="container footer-content">
+      <!-- Tier 1: Executive Brand & Status Hub -->
+      <div class="footer-executive-hub">
+        <div class="footer-brand-meta">
+          <div class="footer-logo">
+            <span class="logo-text">Venkatesh Ammireddy</span>
+            <span class="logo-dot"></span>
+          </div>
+          <p class="footer-tagline">
+            UX Creative Director &amp; AI UX Architect • 13+ Years Enterprise &amp; AI Experience
+          </p>
+          <div class="footer-status-pill">
+            <span class="status-radar-dot"></span>
+            <span class="status-radar-text">Available for Global Design Leadership &amp; AI Systems Advisory</span>
+          </div>
+        </div>
+
+        <div class="footer-cta-group">
+          <a href="mailto:venkateshcreations@gmail.com" class="footer-cta-btn email-btn" title="Email Venkatesh" aria-label="Email Venkatesh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>venkateshcreations@gmail.com</span>
+          </a>
+          <a href="tel:+919030436110" class="footer-cta-btn phone-btn" title="Call or WhatsApp: +91 90304 36110" aria-label="Call or WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>+91 90304 36110</span>
+          </a>
+          <a href="https://linkedin.com/in/venkateshammireddy" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="LinkedIn Profile" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="https://github.com/venkateshcreations" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="GitHub Profile" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tier 2: 4-Column Architectural Grid -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Open Source Ecosystem</h4>
+          <ul class="footer-col-links">
+            <li><a href="https://venkateshcreations.github.io/VC-Canvas/" target="_blank" rel="noopener noreferrer">VC-Canvas Studio <span class="footer-pill-tag">New</span></a></li>
+            <li><a href="https://venkateshcreations.github.io/VC-Record/" target="_blank" rel="noopener noreferrer">VC-Record Studio</a></li>
+            <li><a href="https://venkateshcreations.github.io/VC-Draw/" target="_blank" rel="noopener noreferrer">VC-Draw Infinite</a></li>
+            <li><a href="https://venkateshcreations.github.io/portfolio/Garuda_Intelligence.html" target="_blank" rel="noopener noreferrer">Garuda AI Orchestrator</a></li>
+            <li><a href="https://venkateshcreations.github.io/disc-ai/" target="_blank" rel="noopener noreferrer">Disc-AI Assistant</a></li>
+            <li><a href="explored.html" class="footer-link-highlight">Design Explorations Lab →</a></li>
+            <li><a href="portfolio.html#sec-opensource" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">All Labs &amp; Suites →</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Enterprise Design Systems</h4>
+          <ul class="footer-col-links">
+            <li><a href="https://venkateshcreations.github.io/DesignSystems/designsystem-1.html" target="_blank" rel="noopener noreferrer">Banking Platform DS</a></li>
+            <li><a href="https://venkateshcreations.github.io/DesignSystems/designsystem-2.html" target="_blank" rel="noopener noreferrer">Digital Transformation Hub DS</a></li>
+            <li><a href="https://venkateshcreations.github.io/DesignSystems/designsystem-3.html" target="_blank" rel="noopener noreferrer">Supply Chain Analytics DS</a></li>
+            <li><a href="https://venkateshcreations.github.io/DFD-Design-System/" target="_blank" rel="noopener noreferrer">Deepfake Defense DS</a></li>
+            <li><a href="https://venkateshcreations.github.io/DesignSystems/designsystem-5.html" target="_blank" rel="noopener noreferrer">Radiostream Media DS</a></li>
+            <li><a href="https://venkateshcreations.github.io/DesignSystems/designsystem-6.html" target="_blank" rel="noopener noreferrer">AXIOM Cyber Defense DS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Core Navigation</h4>
+          <ul class="footer-col-links">
+            <li><a href="index.html#home">Executive Home</a></li>
+            <li><a href="index.html#about">About &amp; Philosophy</a></li>
+            <li><a href="index.html#tools">Design &amp; AI Stack</a></li>
+            <li><a href="index.html#workstation">Workstation Infrastructure</a></li>
+            <li><a href="explored.html">Explored Lab <span class="footer-pill-tag">New</span></a></li>
+            <li><a href="index.html#intelligence">Garuda AI Intelligence</a></li>
+            <li><a href="index.html#portfolio">Featured Showcase</a></li>
+            <li><a href="index.html#contact">Direct Inquiries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Executive Credentials</h4>
+          <ul class="footer-col-links">
+            <li><a href="resume.html" target="_blank" rel="noopener noreferrer">Digital Interactive Resume</a></li>
+            <li><a href="Ammireddy_Venkatesh_Digital_Resume.pdf" download="Ammireddy_Venkatesh_Digital_Resume.pdf">Executive Resume (PDF)</a></li>
+            <li><a href="portfolio.html" target="_blank" rel="noopener noreferrer">Complete Portfolio Archive</a></li>
+            <li><a href="https://github.com/venkateshcreations/GARUDA-Intelligence" target="_blank" rel="noopener noreferrer">GARUDA Architecture Repo</a></li>
+            <li class="footer-meta-item">📍 Hyderabad, India • Global Remote</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tier 3: Engineering Colophon & Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright">
+          © 2026 Venkatesh Ammireddy. All rights reserved.
+        </p>
+        <a href="#header" class="footer-back-to-top" title="Scroll to top" aria-label="Back to Top">
+          <span>Top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JAVASCRIPT LOGIC ─── -->
+  <script>
+    // ═══════════════════════════════════════════════════
+    // EXPLORATIONS DATA (Extensible for future items)
+    // ═══════════════════════════════════════════════════
+    const EXPLORATIONS = [
+      {
+        id: 1,
+        num: "01",
+        title: "Local AI Desktop & Copilot Workstation",
+        category: "local-ai",
+        categoryLabel: "Local AI & Agents",
+        image: "explored/1/local_ai_desktop.png",
+        driveId: "1jC8RY5mNeTxyL9OCgF3SjfjAxQaLF7EM",
+        videoUrl: "https://drive.google.com/file/d/1jC8RY5mNeTxyL9OCgF3SjfjAxQaLF7EM/view?usp=sharing",
+        summary: "An offline-first AI operating system interface engineered for local neural model orchestration. Features live token streaming, contextual workspace memory, multi-agent process telemetry, and zero cloud dependency for absolute data privacy.",
+        highlights: [
+          "Offline-first neural model inference (Ollama / LM-Studio backend)",
+          "Real-time token streaming with syntax-highlighted code panels",
+          "Dynamic system resource telemetry (VRAM, GPU compute & context window)"
+        ],
+        tags: ["Local AI", "Agentic UX", "Offline LLMs", "Desktop OS", "Privacy-First"]
+      },
+      {
+        id: 2,
+        num: "02",
+        title: "Enterprise Data Visualization & Telemetry Engine",
+        category: "data-viz",
+        categoryLabel: "Data Visualization",
+        image: "explored/2/data_visualization.png",
+        driveId: "19AoxpCXmv79dNPN8dxFqkuhJgQ0Qvh28",
+        videoUrl: "https://drive.google.com/file/d/19AoxpCXmv79dNPN8dxFqkuhJgQ0Qvh28/view?usp=sharing",
+        summary: "High-density enterprise analytics command center combining real-time streaming charts, interactive metric widgets, multi-dimensional time series, and dark-mode data architecture optimized for mission-critical operations.",
+        highlights: [
+          "Sub-second data stream updates with reactive SVG charting",
+          "Adaptive dark-mode color scales calibrated for optical fatigue reduction",
+          "Multi-facet filtering across temporal, departmental & transactional cohorts"
+        ],
+        tags: ["Data Visualization", "Enterprise Dashboards", "Telemetry", "D3 / Chart.js", "FinTech"]
+      },
+      {
+        id: 3,
+        num: "03",
+        title: "Figcraft MCP: AI-Powered Design-to-Code Pipeline",
+        category: "local-ai",
+        categoryLabel: "Local AI & Agents",
+        image: "explored/3/Figcraft_Mcp_Works.png",
+        driveId: "1Q-l3x16v0Bp3za8tT1ymQ-8Y7P7RoKzu",
+        videoUrl: "https://drive.google.com/file/d/1Q-l3x16v0Bp3za8tT1ymQ-8Y7P7RoKzu/view?usp=sharing",
+        summary: "Model Context Protocol (MCP) design agent bridge that connects design canvases directly to AI developer agents. Automates token extraction, component hierarchy recognition, and production code generation.",
+        highlights: [
+          "Direct MCP integration between design models and autonomous coding agents",
+          "Bidirectional token synchronization (Figma Variables ↔ CSS Tokens)",
+          "Zero-latency AST generation for clean semantic component scaffolds"
+        ],
+        tags: ["MCP Tooling", "Figma to Code", "Agent Automation", "Design Systems", "AI Workflows"]
+      },
+      {
+        id: 4,
+        num: "04",
+        title: "OpenDesign Collaborative Studio & Vector Engine",
+        category: "creative-tools",
+        categoryLabel: "Creative Suites & Canvas",
+        image: "explored/4/opendesign.png",
+        driveId: "1PXAyT7Wa-mAIa1oUbNwvoW3IBdUY3-05",
+        videoUrl: "https://drive.google.com/file/d/1PXAyT7Wa-mAIa1oUbNwvoW3IBdUY3-05/view?usp=sharing",
+        summary: "Web-native vector design and collaborative layout suite. Features hardware-accelerated canvas rendering, hierarchical layer management, real-time spatial guides, and vector Boolean path operations.",
+        highlights: [
+          "Hardware-accelerated infinite canvas with sub-pixel Bézier editing",
+          "Multi-artboard spatial organization with intelligent auto-layout",
+          "Offline-first local file persistence with instant SVG / JSON export"
+        ],
+        tags: ["Vector Canvas", "Design Tools", "Collaborative UX", "Spatial UI", "Web Graphics"]
+      },
+      {
+        id: 5,
+        num: "05",
+        title: "OpenWebUI Local Intelligence Portal",
+        category: "local-ai",
+        categoryLabel: "Local AI & Agents",
+        image: "explored/5/openwebui.png",
+        driveId: "1OdhGkNvsiftyKGY9OQ7MGMU5e60bpANu",
+        videoUrl: "https://drive.google.com/file/d/1OdhGkNvsiftyKGY9OQ7MGMU5e60bpANu/view?usp=sharing",
+        summary: "Advanced conversational intelligence workstation for self-hosted multi-modal models. Implements custom system personas, chain-of-thought visualizers, document retrieval pipelines, and model evaluation metrics.",
+        highlights: [
+          "Unified multi-model orchestration with real-time response comparison",
+          "Retrieval-Augmented Generation (RAG) with local document indexing",
+          "Modular prompt templates and agentic tool-calling interfaces"
+        ],
+        tags: ["OpenWebUI", "Multi-Model LLM", "Privacy-First AI", "Prompt Studio", "Enterprise UX"]
+      },
+      {
+        id: 6,
+        num: "06",
+        title: "Phonon: Spatial Audio Synthesizer & Waveform Lab",
+        category: "spatial-audio",
+        categoryLabel: "Spatial Audio & Acoustics",
+        image: "explored/6/phonon.png",
+        driveId: "19_LGZjg7H2gRIX5oTiNlCxga5Fuva_bI",
+        videoUrl: "https://drive.google.com/file/d/19_LGZjg7H2gRIX5oTiNlCxga5Fuva_bI/view?usp=sharing",
+        summary: "Experimental reactive acoustic interface utilizing the Web Audio API. Provides real-time frequency spectrum analysis, parametric oscillator routing, 3D binaural spatialization, and generative harmonic waveforms.",
+        highlights: [
+          "Real-time FFT audio spectrum analyzer with 60fps GPU visualizer",
+          "Parametric node graph for additive and frequency-modulated synthesis",
+          "Interactive 3D soundstage positioning with binaural acoustic simulation"
+        ],
+        tags: ["Spatial Audio", "Web Audio API", "Acoustic UI", "Waveform Visualizer", "Creative Code"]
+      },
+      {
+        id: 7,
+        num: "07",
+        title: "Pixels: High-Fidelity Creative Canvas & Raster Suite",
+        category: "creative-tools",
+        categoryLabel: "Creative Suites & Canvas",
+        image: "explored/7/pixels.png",
+        driveId: "109gJXP-Xvo_oGEPdVm6g6cvSl8H44uup",
+        videoUrl: "https://drive.google.com/file/d/109gJXP-Xvo_oGEPdVm6g6cvSl8H44uup/view?usp=sharing",
+        summary: "High-performance creative raster studio combining procedural pixel-grid rendering, mathematical blend modes, dynamic color harmonization, and responsive touch/stylus pressure sensitivity.",
+        highlights: [
+          "High-DPI pixel grid with live symmetry mirrors and procedural brushes",
+          "Advanced color theory engine with dynamic harmonic palette generation",
+          "Custom shader effects for real-time post-processing and texture synthesis"
+        ],
+        tags: ["Canvas 2D / WebGL", "Raster Suite", "Shader Math", "Creative UI", "Micro-Interactions"]
+      },
+      {
+        id: 8,
+        num: "08",
+        title: "VC-Record: Native Desktop Recording Studio",
+        category: "creative-tools",
+        categoryLabel: "Creative Suites & Canvas",
+        image: "explored/8/vc-record-app.png",
+        driveId: "1F-Ey-DzC6YPtQ-priqsDmxkQQfqmGsCY",
+        videoUrl: "https://drive.google.com/file/d/1F-Ey-DzC6YPtQ-priqsDmxkQQfqmGsCY/view?usp=sharing",
+        summary: "Production-grade offline screen, webcam, and system audio recording suite. Designed with zero cloud analytics, ultra-low CPU overhead, customizable HUD overlays, and instant lossy/lossless video encoding.",
+        highlights: [
+          "Hardware-accelerated screen capture up to 4K 60fps with zero frame drop",
+          "Multi-channel audio mixing (system sounds + microphone input)",
+          "Live drawing annotation layer and click-visualization highlights"
+        ],
+        tags: ["Desktop App", "Screen Recorder", "Audio Engine", "Video Capture", "Production Suite"]
+      }
+    ];
+
+    // State
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let currentTheaterId = 1;
+
+    const grid = document.getElementById('explorationsGrid');
+    const resultText = document.getElementById('expResultText');
+    const searchInput = document.getElementById('expSearchInput');
+    const searchClear = document.getElementById('expSearchClear');
+    const filterChips = document.querySelectorAll('.exp-chip');
+
+    // Modals
+    const theaterModal = document.getElementById('theaterModal');
+    const theaterIframe = document.getElementById('theaterIframe');
+    const theaterTitle = document.getElementById('theaterTitle');
+    const theaterIdx = document.getElementById('theaterIdx');
+    const theaterDriveLink = document.getElementById('theaterDriveLink');
+    const theaterCloseBtn = document.getElementById('theaterCloseBtn');
+    const theaterPrevBtn = document.getElementById('theaterPrevBtn');
+    const theaterNextBtn = document.getElementById('theaterNextBtn');
+
+    const imageLightboxModal = document.getElementById('imageLightboxModal');
+    const imageLightboxImg = document.getElementById('imageLightboxImg');
+    const imageLightboxCaption = document.getElementById('imageLightboxCaption');
+    const imgLightboxClose = document.getElementById('imgLightboxClose');
+
+    // Render Cards
+    function renderExplorations() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = EXPLORATIONS.filter(item => {
+        const matchesCategory = (activeFilter === 'all') || (item.category === activeFilter);
+        const matchesSearch = !q || (
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.tags.some(t => t.toLowerCase().includes(q)) ||
+          item.highlights.some(h => h.toLowerCase().includes(q))
+        );
+        return matchesCategory && matchesSearch;
+      });
+
+      resultText.textContent = `Showing ${filtered.length} of ${EXPLORATIONS.length} exploration${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: rgba(255,255,255,0.02); border: 1px dashed var(--border); border-radius: 16px;">
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 12px;">No explorations match "${searchQuery}"</p>
+            <button onclick="resetFilters()" class="exp-btn-theater" style="margin: 0 auto;">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="exp-card" id="exp-card-${item.id}">
+          <!-- Media Stage -->
+          <div class="exp-media-stage" id="stage-${item.id}">
+            <!-- Media Switcher -->
+            <div class="exp-media-switcher">
+              <button class="exp-switch-btn active" id="btn-tab-video-${item.id}" onclick="switchMedia(${item.id}, 'video')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Video</span>
+              </button>
+              <button class="exp-switch-btn" id="btn-tab-poster-${item.id}" onclick="switchMedia(${item.id}, 'poster')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                <span>Image</span>
+              </button>
+            </div>
+
+            <div class="exp-stage-badge-right">
+              <span class="exp-pulse-dot"></span>
+              <span>HD Video</span>
+            </div>
+
+            <!-- Poster Image -->
+            <img src="${item.image}" alt="${item.title}" class="exp-stage-poster" id="poster-${item.id}" loading="lazy" />
+
+            <!-- Play Button Overlay -->
+            <div class="exp-play-overlay" id="play-overlay-${item.id}" onclick="startInlineVideo(${item.id})">
+              <div class="exp-play-btn" title="Play Video Walkthrough">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </div>
+            </div>
+
+            <!-- Embedded Video Iframe Container -->
+            <div class="exp-video-wrap" id="video-wrap-${item.id}">
+              <iframe id="iframe-${item.id}" class="exp-video-iframe" src="" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="${item.title} Video"></iframe>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="exp-card-body">
+            <div class="exp-card-meta">
+              <span class="exp-index">EXPLORATION #${item.num}</span>
+              <span class="exp-cat-label">${item.categoryLabel}</span>
+            </div>
+
+            <h3 class="exp-card-title">${item.title}</h3>
+            <p class="exp-card-summary">${item.summary}</p>
+
+            <ul class="exp-highlights">
+              ${item.highlights.map(h => `
+                <li class="exp-highlight-item">
+                  <span class="exp-highlight-dot"></span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div class="exp-tags">
+              ${item.tags.map(t => `<span class="exp-tag">${t}</span>`).join('')}
+            </div>
+
+            <div class="exp-card-actions">
+              <button class="exp-btn-theater" onclick="openTheater(${item.id})">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Watch Theater</span>
+              </button>
+              <button class="exp-btn-ghost" onclick="openImageLightbox('${item.image}', '${item.title}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                <span>Zoom Image</span>
+              </button>
+              <a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="exp-btn-ghost" title="Direct Video Link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <span>Drive</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Media Switcher: Video vs Poster
+    function switchMedia(id, mode) {
+      const item = EXPLORATIONS.find(e => e.id === id);
+      if (!item) return;
+
+      const btnVideo = document.getElementById(`btn-tab-video-${id}`);
+      const btnPoster = document.getElementById(`btn-tab-poster-${id}`);
+      const overlay = document.getElementById(`play-overlay-${id}`);
+      const videoWrap = document.getElementById(`video-wrap-${id}`);
+      const iframe = document.getElementById(`iframe-${id}`);
+
+      if (mode === 'video') {
+        btnVideo.classList.add('active');
+        btnPoster.classList.remove('active');
+        overlay.style.display = 'none';
+        videoWrap.classList.add('active');
+        if (!iframe.src || iframe.src === 'about:blank' || iframe.src === window.location.href) {
+          iframe.src = `https://drive.google.com/file/d/${item.driveId}/preview`;
+        }
+      } else {
+        btnPoster.classList.add('active');
+        btnVideo.classList.remove('active');
+        videoWrap.classList.remove('active');
+        overlay.style.display = 'flex';
+      }
+    }
+
+    function startInlineVideo(id) {
+      switchMedia(id, 'video');
+    }
+
+    // Theater Mode
+    function openTheater(id) {
+      const item = EXPLORATIONS.find(e => e.id === id);
+      if (!item) return;
+
+      currentTheaterId = id;
+      theaterIdx.textContent = `#${item.num}`;
+      theaterTitle.textContent = item.title;
+      theaterDriveLink.href = item.videoUrl;
+      theaterIframe.src = `https://drive.google.com/file/d/${item.driveId}/preview`;
+      theaterModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTheater() {
+      theaterModal.classList.remove('active');
+      theaterIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    function theaterNavigate(dir) {
+      const currentIndex = EXPLORATIONS.findIndex(e => e.id === currentTheaterId);
+      let nextIndex = currentIndex + dir;
+      if (nextIndex < 0) nextIndex = EXPLORATIONS.length - 1;
+      if (nextIndex >= EXPLORATIONS.length) nextIndex = 0;
+      openTheater(EXPLORATIONS[nextIndex].id);
+    }
+
+    // Image Lightbox
+    function openImageLightbox(imgSrc, caption) {
+      imageLightboxImg.src = imgSrc;
+      imageLightboxCaption.textContent = caption;
+      imageLightboxModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageLightbox() {
+      imageLightboxModal.classList.remove('active');
+      imageLightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    // Filter Chips
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.getAttribute('data-filter');
+        renderExplorations();
+      });
+    });
+
+    // Search Input
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim().length > 0) {
+        searchClear.classList.add('visible');
+      } else {
+        searchClear.classList.remove('visible');
+      }
+      renderExplorations();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.classList.remove('visible');
+      renderExplorations();
+      searchInput.focus();
+    });
+
+    function resetFilters() {
+      searchInput.value = '';
+      searchQuery = '';
+      activeFilter = 'all';
+      filterChips.forEach(c => c.classList.remove('active'));
+      filterChips[0].classList.add('active');
+      searchClear.classList.remove('visible');
+      renderExplorations();
+    }
+
+    // Event Listeners for Modals
+    theaterCloseBtn.addEventListener('click', closeTheater);
+    theaterPrevBtn.addEventListener('click', () => theaterNavigate(-1));
+    theaterNextBtn.addEventListener('click', () => theaterNavigate(1));
+    theaterModal.addEventListener('click', (e) => {
+      if (e.target === theaterModal) closeTheater();
+    });
+
+    imgLightboxClose.addEventListener('click', closeImageLightbox);
+    imageLightboxModal.addEventListener('click', (e) => {
+      if (e.target === imageLightboxModal) closeImageLightbox();
+    });
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (theaterModal.classList.contains('active')) closeTheater();
+        if (imageLightboxModal.classList.contains('active')) closeImageLightbox();
+      } else if (theaterModal.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') theaterNavigate(-1);
+        if (e.key === 'ArrowRight') theaterNavigate(1);
+      }
+    });
+
+    // Sticky Header scrolled class
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Theme Toggle synced with localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('va-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('va-theme', nextTheme);
+      });
+    }
+
+    // Mobile Hamburger
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('open');
+        navLinks.classList.toggle('open');
+      });
+    }
+
+    // Opensource Dropdown
+    const opensourceDropdown = document.getElementById('opensourceDropdown');
+    const opensourceToggle = document.getElementById('opensourceToggle');
+    if (opensourceDropdown && opensourceToggle) {
+      opensourceToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        opensourceDropdown.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!opensourceDropdown.contains(e.target)) {
+          opensourceDropdown.classList.remove('open');
+        }
+      });
+    }
+
+    // Initial Render
+    renderExplorations();
+  </script>
+
+  <!-- Garuda AI Voice & Chat Companion -->
+  <script src="assistant/garuda-knowledge.js?v=7" defer></script>
+  <script src="assistant/garuda-assistant.js?v=8" defer></script>
+</body>
+
+</html>

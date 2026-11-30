@@ -2772,6 +2772,53 @@
             padding: 0 10px;
         }
 
+        .subnav-outer-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .subnav-arrow-btn {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(12, 12, 22, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+            z-index: 10;
+        }
+
+        .subnav-arrow-btn:hover {
+            background: var(--gradient-accent);
+            border-color: rgba(99, 102, 241, 0.6);
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .subnav-arrow-btn:active {
+            transform: scale(0.94);
+        }
+
+        .subnav-arrow-btn.is-disabled {
+            opacity: 0.25;
+            pointer-events: none;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
         .sticky-subnav {
             display: flex;
             align-items: center;
@@ -2782,13 +2829,26 @@
             border-radius: 50px;
             backdrop-filter: blur(20px);
             overflow-x: auto;
+            scroll-behavior: smooth;
             scrollbar-width: none;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            max-width: 100%;
+            max-width: calc(100% - 96px);
         }
 
         .sticky-subnav::-webkit-scrollbar {
             display: none;
+        }
+
+        @media (max-width: 640px) {
+            .subnav-arrow-btn {
+                width: 32px;
+                height: 32px;
+            }
+            .sticky-subnav {
+                max-width: calc(100% - 80px);
+                gap: 6px;
+                padding: 6px 10px;
+            }
         }
 
         .subnav-link {
@@ -3459,7 +3519,12 @@
     </header>
 
     <div class="sticky-subnav-wrapper">
-        <div class="container">
+        <div class="container subnav-outer-container">
+            <button class="subnav-arrow-btn prev" id="subnavPrevBtn" aria-label="Scroll menu left" title="Scroll left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
             <nav class="sticky-subnav" id="stickySubnav">
                 <a href="#sec-web-apps" class="subnav-link active">Web Apps <span class="subnav-count">16</span></a>
                 <a href="#sec-websites" class="subnav-link">Websites & AI <span class="subnav-count">6</span></a>
@@ -3470,6 +3535,11 @@
                 <a href="#sec-opensource" class="subnav-link">Open Source <span class="subnav-count">13</span></a>
                 <a href="explored.html" class="subnav-link" style="border: 1px solid rgba(99, 102, 241, 0.4); color: #a5b4fc;">Explored Lab <span class="subnav-count">8</span></a>
             </nav>
+            <button class="subnav-arrow-btn next" id="subnavNextBtn" aria-label="Scroll menu right" title="Scroll right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
         </div>
     </div>
 
@@ -5001,6 +5071,55 @@
                 searchInput.focus();
             });
 
+            // Sticky subnav arrow navigation & mouse wheel support
+            const stickySubnav = document.getElementById('stickySubnav');
+            const subnavPrevBtn = document.getElementById('subnavPrevBtn');
+            const subnavNextBtn = document.getElementById('subnavNextBtn');
+
+            function updateSubnavArrows() {
+                if (!stickySubnav || !subnavPrevBtn || !subnavNextBtn) return;
+                const scrollLeft = stickySubnav.scrollLeft;
+                const maxScroll = stickySubnav.scrollWidth - stickySubnav.clientWidth;
+
+                if (scrollLeft <= 4) {
+                    subnavPrevBtn.classList.add('is-disabled');
+                } else {
+                    subnavPrevBtn.classList.remove('is-disabled');
+                }
+
+                if (scrollLeft >= maxScroll - 4) {
+                    subnavNextBtn.classList.add('is-disabled');
+                } else {
+                    subnavNextBtn.classList.remove('is-disabled');
+                }
+            }
+
+            if (subnavPrevBtn && subnavNextBtn && stickySubnav) {
+                subnavPrevBtn.addEventListener('click', () => {
+                    stickySubnav.scrollBy({ left: -220, behavior: 'smooth' });
+                    setTimeout(updateSubnavArrows, 260);
+                });
+
+                subnavNextBtn.addEventListener('click', () => {
+                    stickySubnav.scrollBy({ left: 220, behavior: 'smooth' });
+                    setTimeout(updateSubnavArrows, 260);
+                });
+
+                stickySubnav.addEventListener('scroll', updateSubnavArrows, { passive: true });
+                window.addEventListener('resize', updateSubnavArrows);
+
+                // Mouse wheel conversion to horizontal scroll
+                stickySubnav.addEventListener('wheel', (e) => {
+                    if (e.deltaY !== 0) {
+                        e.preventDefault();
+                        stickySubnav.scrollLeft += e.deltaY;
+                        updateSubnavArrows();
+                    }
+                }, { passive: false });
+
+                updateSubnavArrows();
+            }
+
             // Smooth scroll for subnav links
             navLinks.forEach(link => {
                 link.addEventListener('click', function(e) {
@@ -5016,7 +5135,7 @@
                 });
             });
 
-            // Active section indicator on scroll
+            // Active section indicator on scroll & keep active pill visible
             window.addEventListener('scroll', function() {
                 let currentSectionId = '';
                 sections.forEach(sec => {
@@ -5030,6 +5149,15 @@
                     navLinks.forEach(link => {
                         if (link.getAttribute('href') === '#' + currentSectionId) {
                             link.classList.add('active');
+                            // Smoothly keep the active tab centered and visible in subnav
+                            if (stickySubnav) {
+                                const linkLeft = link.offsetLeft;
+                                const linkWidth = link.offsetWidth;
+                                const navWidth = stickySubnav.clientWidth;
+                                const targetScroll = linkLeft - (navWidth / 2) + (linkWidth / 2);
+                                stickySubnav.scrollTo({ left: targetScroll, behavior: 'smooth' });
+                                setTimeout(updateSubnavArrows, 150);
+                            }
                         } else {
                             link.classList.remove('active');
                         }

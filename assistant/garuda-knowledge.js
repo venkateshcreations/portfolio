@@ -376,19 +376,35 @@ window.GARUDA_KNOWLEDGE = [
   // ─── OPEN SOURCE CREATIVE & AI SUITES ───
   {
     keywords: ["open source", "opensource", "vc-record", "vc-draw", "vc-canvas", "vc-canvas studio", "canvas studio", "screen recorder", "diagramming", "whiteboard", "vector suite"],
-    answer: "Venkatesh creates and open-sources high-performance creative engines: 1) VC-Record — Modern Windows screen recorder & desktop capture studio; 2) VC-Draw — Offline-first diagramming and infinite whiteboard suite; and 3) VC-Canvas Studio — Modern offline-first vector design suite & prototyping engine. He also built Garuda AI Orchestrator and Disc-AI.",
+    answer: "Venkatesh creates and open-sources high-performance creative and UX engines: 1) VC-Canvas Studio — Modern offline-first vector design suite & prototyping engine; 2) VC-Record — Modern Windows screen recorder & desktop capture studio; 3) VC-Draw — Offline-first diagramming and infinite whiteboard suite; 4) VC-AI Voice Studio — Neural voice synthesis & audio lab; and 5) VC-Sortly — UX card sorting & information architecture research suite.",
     action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/portfolio/portfolio.html#sec-opensource" },
     actionLabel: "Explore Open Source Suite ↗",
-    chips: ["VC-Record", "VC-Draw", "VC-Canvas Studio", "Garuda AI Orchestrator", "Disc-AI"]
+    chips: ["VC-Canvas Studio", "VC-AI Voice Studio", "VC-Sortly", "VC-Record", "VC-Draw"]
+  },
+
+  {
+    keywords: ["vc-ai voice studio", "voice studio", "ai voice studio", "neural voice", "vc voice"],
+    answer: "VC-AI Voice Studio is an AI-powered neural voice synthesis and acoustic auditioning lab crafted by Venkatesh. It enables expressive narration generation, cadence and pitch calibration, and studio-grade voice workflows directly in the browser.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-AI-Voice-Studio/" },
+    actionLabel: "Open VC-AI Voice Studio ↗",
+    chips: ["VC-Sortly", "VC-Canvas Studio", "Explored Lab", "Open Source"]
+  },
+
+  {
+    keywords: ["vc-sortly", "sortly", "card sorting", "ia research", "similarity matrix", "cluster insights"],
+    answer: "VC-Sortly is Venkatesh's UX card sorting and information architecture research suite. It helps UX teams launch studies in seconds, collect participant groupings, and turn raw sorts into clear similarity matrices and cluster insights.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-Sortly-/" },
+    actionLabel: "Open VC-Sortly ↗",
+    chips: ["VC-AI Voice Studio", "VC-Canvas Studio", "Explored Lab", "Open Source"]
   },
 
   // ─── DESIGN EXPLORATIONS LAB (EXPLORED.HTML) ───
   {
     keywords: ["explored", "explorations", "prototypes", "video walkthroughs", "experiments", "r&d", "lab", "local ai desktop", "figcraft", "phonon", "pixels", "opendesign", "openwebui"],
-    answer: "Venkatesh maintains a dedicated Design Explorations Lab featuring 8 live interactive prototypes and architectures: Local AI Desktop Workstation, Enterprise Data Visualization, Figcraft MCP Design-to-Code Pipeline, OpenDesign Vector Studio, OpenWebUI Local Intelligence, Phonon Spatial Audio Synthesizer, Pixels Raster Canvas, and VC-Record Desktop Studio. Each exploration includes high-resolution blueprints and HD video walkthroughs.",
+    answer: "Venkatesh maintains a dedicated Design Explorations Lab featuring 10 live interactive prototypes and architectures: Local AI Desktop Workstation, Enterprise Data Visualization, Figcraft MCP Design-to-Code Pipeline, OpenDesign Vector Studio, OpenWebUI Local Intelligence, Phonon Spatial Audio Synthesizer, Pixels Raster Canvas, VC-Record Desktop Studio, VC-AI Voice Studio, and VC-Sortly UX Card Sorting Suite. Each exploration includes high-resolution blueprints and HD video walkthroughs.",
     action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/portfolio/explored.html" },
     actionLabel: "Open Explored Lab ↗",
-    chips: ["Explored Lab", "Local AI Desktop", "Figcraft MCP", "Open Source"]
+    chips: ["Explored Lab", "VC-AI Voice Studio", "VC-Sortly", "Local AI Desktop"]
   },
 
   // ─── THANKS & COURTESY ───

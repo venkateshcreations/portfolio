@@ -16,8 +16,9 @@
   // -------------------------------------------------------------
   const currentPath = (window.location.pathname || "").toLowerCase();
   const isResumePage = currentPath.includes("resume");
-  const isPortfolioPage = currentPath.includes("portfolio");
-  const isMainPage = !isResumePage && !isPortfolioPage;
+  const isExploredPage = currentPath.includes("explored");
+  const isPortfolioPage = !isExploredPage && currentPath.includes("portfolio.html");
+  const isMainPage = !isResumePage && !isPortfolioPage && !isExploredPage;
 
   function isLightTheme() {
     return document.documentElement.getAttribute("data-theme") === "light";
@@ -497,11 +498,35 @@
   // 9. HIGH-DEFINITION NEURAL JARVIS VOICE & TTS ENGINE
   // -------------------------------------------------------------
   let activeAudio = null;
+  let speechGeneration = 0;
+  let speechWatchdog = null;
+  let sharedAudioCtx = null;
+
+  function unlockAudioEngine() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        if (window.speechSynthesis.paused && window.speechSynthesis.resume) {
+          window.speechSynthesis.resume();
+        }
+      }
+    } catch (e) {}
+  }
 
   function stopAllSpeech() {
+    speechGeneration++;
     clearInterval(ttsHeartbeat);
+    clearTimeout(speechWatchdog);
     if (activeAudio) {
       try {
+        activeAudio.onplay = null;
+        activeAudio.onended = null;
+        activeAudio.onerror = null;
         activeAudio.pause();
         activeAudio.src = "";
       } catch (e) {}
@@ -509,7 +534,9 @@
     }
     if ("speechSynthesis" in window) {
       try {
-        speechSynthesis.cancel();
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
       } catch (e) {}
     }
     resetStatusToReady();
@@ -523,6 +550,41 @@
       .replace(/[*_#`~>↗●•■]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function splitIntoSpeechChunks(text, maxLen = 180) {
+    if (text.length <= maxLen) return [text];
+    const sentences = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [text];
+    const chunks = [];
+    let current = "";
+
+    for (const s of sentences) {
+      const trimmed = s.trim();
+      if (!trimmed) continue;
+      if ((current + " " + trimmed).trim().length <= maxLen) {
+        current = (current + " " + trimmed).trim();
+      } else {
+        if (current) chunks.push(current);
+        if (trimmed.length > maxLen) {
+          // Split long clause by commas or spaces
+          const words = trimmed.split(" ");
+          let sub = "";
+          for (const w of words) {
+            if ((sub + " " + w).trim().length <= maxLen) {
+              sub = (sub + " " + w).trim();
+            } else {
+              if (sub) chunks.push(sub);
+              sub = w;
+            }
+          }
+          current = sub;
+        } else {
+          current = trimmed;
+        }
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks.length ? chunks : [text];
   }
 
   function getSelectedVoice() {
@@ -543,58 +605,115 @@
     return null;
   }
 
-  function speakWithSystemTTS(text, explicitVoice) {
-    if (!("speechSynthesis" in window)) return;
+  function getFallbackSystemVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = speechSynthesis.getVoices() || [];
+    return (
+      voices.find(v => APPROVED_VOICE_PATTERN.test(v.name)) ||
+      voices.find(v => /^en(-|_)GB/i.test(v.lang) && !/female|libby|sonia|hazel/i.test(v.name)) ||
+      voices.find(v => /^en(-|_)GB/i.test(v.lang)) ||
+      voices.find(v => /^en(-|_)/i.test(v.lang)) ||
+      voices[0] ||
+      null
+    );
+  }
 
-    window.speechSynthesis.cancel();
-    if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+  function speakWithSystemTTS(text, explicitVoice, allowCloudFallback = true) {
+    if (!("speechSynthesis" in window)) {
+      if (allowCloudFallback) playPollyTTS(text, CLOUD_JARVIS_VOICE);
+      return;
+    }
+
+    const gen = ++speechGeneration;
     clearInterval(ttsHeartbeat);
+    clearTimeout(speechWatchdog);
 
-    setTimeout(() => {
-      const utterance = new SpeechSynthesisUtterance(text);
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
+    if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+
+    const chunks = splitIntoSpeechChunks(text, 180);
+    const voice = explicitVoice || getSelectedVoice();
+    let chunkIndex = 0;
+    let hasStartedAny = false;
+
+    function speakNextChunk() {
+      if (gen !== speechGeneration) return;
+      if (chunkIndex >= chunks.length) {
+        clearInterval(ttsHeartbeat);
+        clearTimeout(speechWatchdog);
+        resetStatusToReady();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
       utterance.pitch = APPROVED_PITCH;
       utterance.rate = APPROVED_CADENCE;
 
-      const voice = explicitVoice || getSelectedVoice();
       if (voice) {
         utterance.voice = voice;
         utterance.lang = voice.lang;
       }
 
+      // Watchdog: if online natural voice stalls without starting within 2.2s, fall back to Cloud JARVIS
+      clearTimeout(speechWatchdog);
+      speechWatchdog = setTimeout(() => {
+        if (gen !== speechGeneration) return;
+        if (!hasStartedAny && allowCloudFallback) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          playPollyTTS(text, CLOUD_JARVIS_VOICE);
+        }
+      }, 2200);
+
       utterance.onstart = () => {
+        if (gen !== speechGeneration) return;
+        hasStartedAny = true;
+        clearTimeout(speechWatchdog);
         statusDot.className = "garuda-status-dot speaking";
         statusText.textContent = "Vocalizing Response...";
         toggleBtn.classList.add("is-speaking");
 
-        ttsHeartbeat = setInterval(() => {
-          if (!window.speechSynthesis.speaking) {
-            clearInterval(ttsHeartbeat);
-          } else {
-            window.speechSynthesis.pause();
-            window.speechSynthesis.resume();
-          }
-        }, 9000);
+        if (!ttsHeartbeat) {
+          ttsHeartbeat = setInterval(() => {
+            if (!window.speechSynthesis.speaking) {
+              clearInterval(ttsHeartbeat);
+              ttsHeartbeat = null;
+            } else {
+              window.speechSynthesis.pause();
+              window.speechSynthesis.resume();
+            }
+          }, 9000);
+        }
       };
 
       utterance.onend = () => {
-        clearInterval(ttsHeartbeat);
-        resetStatusToReady();
+        if (gen !== speechGeneration) return;
+        clearTimeout(speechWatchdog);
+        chunkIndex++;
+        speakNextChunk();
       };
 
       utterance.onerror = () => {
+        if (gen !== speechGeneration) return;
+        clearTimeout(speechWatchdog);
         clearInterval(ttsHeartbeat);
-        resetStatusToReady();
+        ttsHeartbeat = null;
+        if (!hasStartedAny && allowCloudFallback) {
+          playPollyTTS(text, CLOUD_JARVIS_VOICE);
+        } else {
+          resetStatusToReady();
+        }
       };
 
       window.speechSynthesis.speak(utterance);
-    }, 30);
+    }
+
+    setTimeout(speakNextChunk, 40);
   }
 
-  function playPollyTTS(text, pollyVoice) {
-    const voiceToUse = pollyVoice || CLOUD_JARVIS_VOICE;
-    const speechChunk = text.length > 390 ? text.substring(0, 385) + "..." : text;
-    const url = `https://api.streamelements.com/kappa/v2/speech?voice=${voiceToUse}&text=${encodeURIComponent(speechChunk)}`;
-
+  function playAudioStreamUrl(url, onFail) {
+    const gen = ++speechGeneration;
     try {
       const audio = new Audio();
       audio.src = url;
@@ -602,33 +721,56 @@
       activeAudio = audio;
 
       audio.onplay = () => {
+        if (gen !== speechGeneration) return;
         statusDot.className = "garuda-status-dot speaking";
         statusText.textContent = "Vocalizing Response...";
         toggleBtn.classList.add("is-speaking");
       };
 
       audio.onended = () => {
+        if (gen !== speechGeneration) return;
         activeAudio = null;
         resetStatusToReady();
       };
 
       audio.onerror = () => {
+        if (gen !== speechGeneration) return;
         activeAudio = null;
-        const fallback = (window.speechSynthesis?.getVoices() || []).find(v => /^en(-|_)GB/i.test(v.lang)) || null;
-        if (fallback) speakWithSystemTTS(text, fallback);
+        if (onFail) onFail();
       };
 
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          const fallback = (window.speechSynthesis?.getVoices() || []).find(v => /^en(-|_)GB/i.test(v.lang)) || null;
-          if (fallback) speakWithSystemTTS(text, fallback);
+          if (gen !== speechGeneration) return;
+          activeAudio = null;
+          if (onFail) onFail();
         });
       }
     } catch (e) {
-      const fallback = (window.speechSynthesis?.getVoices() || []).find(v => /^en(-|_)GB/i.test(v.lang)) || null;
-      if (fallback) speakWithSystemTTS(text, fallback);
+      if (onFail) onFail();
     }
+  }
+
+  function playPollyTTS(text, pollyVoice) {
+    const voiceToUse = pollyVoice || CLOUD_JARVIS_VOICE;
+    const speechChunk = text.length > 390 ? text.substring(0, 385) + "..." : text;
+    const pollyUrl = `https://api.streamelements.com/kappa/v2/speech?voice=${voiceToUse}&text=${encodeURIComponent(speechChunk)}`;
+
+    playAudioStreamUrl(pollyUrl, () => {
+      // Fallback 1: Google Translate UK English TTS stream
+      const gChunk = text.length > 200 ? text.substring(0, 195) + "..." : text;
+      const googleUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-gb&q=${encodeURIComponent(gChunk)}`;
+      playAudioStreamUrl(googleUrl, () => {
+        // Fallback 2: Best available local system English voice
+        const fallback = getFallbackSystemVoice();
+        if (fallback) {
+          speakWithSystemTTS(text, fallback, false);
+        } else {
+          resetStatusToReady();
+        }
+      });
+    });
   }
 
   function speakText(rawText) {
@@ -642,7 +784,7 @@
     // 1. Direct hardware synthesis with approved Microsoft Ryan Online (Natural)
     const voice = getSelectedVoice();
     if (voice) {
-      speakWithSystemTTS(text, voice);
+      speakWithSystemTTS(text, voice, true);
       return;
     }
 
@@ -790,6 +932,8 @@
     const query = (rawQuery || "").trim();
     if (!query) return;
 
+    unlockAudioEngine();
+
     if (recognition && isListening) {
       recognition.abort();
     }
@@ -816,6 +960,7 @@
   // 13. EVENT LISTENERS & LIFECYCLE
   // -------------------------------------------------------------
   toggleBtn.addEventListener("click", () => {
+    unlockAudioEngine();
     panel.hidden = !panel.hidden;
     if (!panel.hidden) {
       playJarvisChime();

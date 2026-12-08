@@ -1071,7 +1071,7 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: rotateTitle 9s infinite;
+  animation: rotateTitle 12s infinite;
 }
 
 .title-item {
@@ -1087,18 +1087,23 @@ textarea {
 @keyframes rotateTitle {
 
   0%,
-  28% {
+  21% {
     transform: translateY(0);
   }
 
-  33%,
-  61% {
+  25%,
+  46% {
     transform: translateY(-44px);
   }
 
-  66%,
-  94% {
+  50%,
+  71% {
     transform: translateY(-88px);
+  }
+
+  75%,
+  96% {
+    transform: translateY(-132px);
   }
 
   100% {

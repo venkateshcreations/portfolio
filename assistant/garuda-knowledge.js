@@ -375,11 +375,19 @@ window.GARUDA_KNOWLEDGE = [
 
   // ─── OPEN SOURCE CREATIVE & AI SUITES ───
   {
-    keywords: ["open source", "opensource", "vc-record", "vc-draw", "vc-canvas", "vc-canvas studio", "canvas studio", "screen recorder", "diagramming", "whiteboard", "vector suite"],
-    answer: "Venkatesh creates and open-sources high-performance creative and UX engines: 1) VC-Canvas Studio — Modern offline-first vector design suite & prototyping engine; 2) VC-Record — Modern Windows screen recorder & desktop capture studio; 3) VC-Draw — Offline-first diagramming and infinite whiteboard suite; 4) VC-AI Voice Studio — Neural voice synthesis & audio lab; and 5) VC-Sortly — UX card sorting & information architecture research suite.",
+    keywords: ["open source", "opensource", "vc-record", "vc-draw", "vc-canvas", "vc-canvas studio", "vc-animator", "animator", "canvas studio", "screen recorder", "diagramming", "whiteboard", "vector suite"],
+    answer: "Venkatesh creates and open-sources high-performance creative and UX engines: 1) VC-Canvas Studio — Modern offline-first vector design suite & prototyping engine; 2) VC-Animator — Offline Windows SVG design & animation studio; 3) VC-Record — Modern Windows screen recorder & desktop capture studio; 4) VC-Draw — Offline-first diagramming and infinite whiteboard suite; 5) VC-AI Voice Studio — Neural voice synthesis & audio lab; and 6) VC-Sortly — UX card sorting & information architecture research suite.",
     action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/portfolio/portfolio.html#sec-opensource" },
     actionLabel: "Explore Open Source Suite ↗",
-    chips: ["VC-Canvas Studio", "VC-AI Voice Studio", "VC-Sortly", "VC-Record", "VC-Draw"]
+    chips: ["VC-Canvas Studio", "VC-Animator", "VC-AI Voice Studio", "VC-Sortly", "VC-Record"]
+  },
+
+  {
+    keywords: ["vc-animator", "vc animator", "svg animation", "animation studio", "svg design", "offline svg"],
+    answer: "VC-Animator is an offline Windows SVG design and animation studio built by Venkatesh. It enables crafting scalable vector graphics, keyframe motion sequences, and interactive animations with instant export.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-Animator/" },
+    actionLabel: "Open VC-Animator ↗",
+    chips: ["VC-Canvas Studio", "VC-AI Voice Studio", "VC-Sortly", "Open Source"]
   },
 
   {

@@ -234,6 +234,7 @@
 
   let isTtsEnabled = true;
   let isListening = false;
+  let hasSpokenGreeting = false;
   let ttsHeartbeat = null;
 
   // -------------------------------------------------------------
@@ -966,6 +967,10 @@
       playJarvisChime();
       if (input) input.focus();
       setTimeout(updateChipsNavArrows, 80);
+      if (!hasSpokenGreeting && isTtsEnabled) {
+        hasSpokenGreeting = true;
+        speakText(contextData.text);
+      }
     } else {
       stopAllSpeech();
       if (recognition && isListening) recognition.abort();

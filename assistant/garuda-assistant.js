@@ -499,6 +499,7 @@
   // 9. HIGH-DEFINITION NEURAL JARVIS VOICE & TTS ENGINE
   // -------------------------------------------------------------
   let activeAudio = null;
+  let activeUtterance = null;
   let speechGeneration = 0;
   let speechWatchdog = null;
   let sharedAudioCtx = null;
@@ -522,7 +523,10 @@
   function stopAllSpeech() {
     speechGeneration++;
     clearInterval(ttsHeartbeat);
+    ttsHeartbeat = null;
     clearTimeout(speechWatchdog);
+    activeUtterance = null;
+    if (window.__garudaUtterance) window.__garudaUtterance = null;
     if (activeAudio) {
       try {
         activeAudio.onplay = null;
@@ -567,7 +571,6 @@
       } else {
         if (current) chunks.push(current);
         if (trimmed.length > maxLen) {
-          // Split long clause by commas or spaces
           const words = trimmed.split(" ");
           let sub = "";
           for (const w of words) {
@@ -597,23 +600,62 @@
     const ryan = voices.find(v => APPROVED_VOICE_PATTERN.test(v.name));
     if (ryan) return ryan;
 
-    // 2. High-quality British English natural voice if named slightly differently
+    // 2. High-quality British English natural male voice if named slightly differently
     const ukNatural = voices.find(v => /^en(-|_)GB/i.test(v.lang) && /natural/i.test(v.name) && !/female|libby|sonia|hazel/i.test(v.name));
     if (ukNatural) return ukNatural;
 
-    // Strict: NEVER use basic/robotic OS voices (e.g. David, Zira, Google US).
-    // Returning null routes speech strictly to the neural cloud JARVIS engine (Brian).
+    // 3. Chrome / macOS high-quality British male voice (Google UK English Male / Daniel)
+    const ukQualityMale = voices.find(v => /^Google UK English Male/i.test(v.name) || (/^Daniel/i.test(v.name) && /^en(-|_)GB/i.test(v.lang)));
+    if (ukQualityMale) return ukQualityMale;
+
+    // Strict: NEVER use basic/robotic OS voices (e.g. David, Zira, Mark, Google US).
     return null;
   }
 
-  function speakWithSystemTTS(text, explicitVoice, allowCloudFallback = true) {
+  function waitForVoices(timeoutMs = 1500) {
+    return new Promise(resolve => {
+      if (!("speechSynthesis" in window)) {
+        resolve([]);
+        return;
+      }
+      const immediate = speechSynthesis.getVoices();
+      if (immediate && immediate.length) {
+        resolve(immediate);
+        return;
+      }
+
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearInterval(poller);
+        clearTimeout(timer);
+        resolve(speechSynthesis.getVoices() || []);
+      };
+
+      const prevHandler = speechSynthesis.onvoiceschanged;
+      speechSynthesis.onvoiceschanged = () => {
+        if (typeof prevHandler === "function") prevHandler();
+        if ((speechSynthesis.getVoices() || []).length) finish();
+      };
+
+      const poller = setInterval(() => {
+        if ((speechSynthesis.getVoices() || []).length) finish();
+      }, 50);
+
+      const timer = setTimeout(finish, timeoutMs);
+    });
+  }
+
+  function speakWithSystemTTS(text, explicitVoice) {
     if (!("speechSynthesis" in window)) {
-      if (allowCloudFallback) playPollyTTS(text, CLOUD_JARVIS_VOICE);
+      resetStatusToReady();
       return;
     }
 
     const gen = ++speechGeneration;
     clearInterval(ttsHeartbeat);
+    ttsHeartbeat = null;
     clearTimeout(speechWatchdog);
 
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
@@ -624,17 +666,17 @@
     const chunks = splitIntoSpeechChunks(text, 180);
     const voice = explicitVoice || getSelectedVoice();
     if (!voice) {
-      if (allowCloudFallback) playPollyTTS(text, CLOUD_JARVIS_VOICE);
+      resetStatusToReady();
       return;
     }
 
     let chunkIndex = 0;
-    let hasStartedAny = false;
 
     function speakNextChunk() {
       if (gen !== speechGeneration) return;
       if (chunkIndex >= chunks.length) {
-        clearInterval(ttsHeartbeat);
+        activeUtterance = null;
+        window.__garudaUtterance = null;
         clearTimeout(speechWatchdog);
         resetStatusToReady();
         return;
@@ -646,35 +688,16 @@
       utterance.voice = voice;
       utterance.lang = voice.lang;
 
-      // Generous 6s watchdog: Microsoft Ryan Online (Natural) can take 2-4s on first handshake.
-      clearTimeout(speechWatchdog);
-      speechWatchdog = setTimeout(() => {
-        if (gen !== speechGeneration) return;
-        if (!hasStartedAny && allowCloudFallback) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-          playPollyTTS(text, CLOUD_JARVIS_VOICE);
-        }
-      }, 6000);
+      // Pin utterance globally to prevent Chromium GC from collecting it mid-speech
+      activeUtterance = utterance;
+      window.__garudaUtterance = utterance;
 
       utterance.onstart = () => {
         if (gen !== speechGeneration) return;
-        hasStartedAny = true;
         clearTimeout(speechWatchdog);
         statusDot.className = "garuda-status-dot speaking";
         statusText.textContent = "Vocalizing Response...";
         toggleBtn.classList.add("is-speaking");
-
-        if (!ttsHeartbeat) {
-          ttsHeartbeat = setInterval(() => {
-            if (!window.speechSynthesis.speaking) {
-              clearInterval(ttsHeartbeat);
-              ttsHeartbeat = null;
-            } else {
-              window.speechSynthesis.pause();
-              window.speechSynthesis.resume();
-            }
-          }, 9000);
-        }
       };
 
       utterance.onend = () => {
@@ -687,119 +710,42 @@
       utterance.onerror = () => {
         if (gen !== speechGeneration) return;
         clearTimeout(speechWatchdog);
-        clearInterval(ttsHeartbeat);
-        ttsHeartbeat = null;
-        if (!hasStartedAny && allowCloudFallback) {
-          playPollyTTS(text, CLOUD_JARVIS_VOICE);
-        } else {
-          resetStatusToReady();
-        }
+        activeUtterance = null;
+        window.__garudaUtterance = null;
+        resetStatusToReady();
       };
 
       window.speechSynthesis.speak(utterance);
     }
 
-    setTimeout(speakNextChunk, 40);
-  }
-
-  function playAudioStreamUrl(url, onDone, onFail) {
-    const gen = ++speechGeneration;
-    try {
-      const audio = new Audio();
-      audio.src = url;
-      audio.playbackRate = APPROVED_CADENCE;
-      activeAudio = audio;
-
-      audio.onplay = () => {
-        if (gen !== speechGeneration) return;
-        statusDot.className = "garuda-status-dot speaking";
-        statusText.textContent = "Vocalizing Response...";
-        toggleBtn.classList.add("is-speaking");
-      };
-
-      audio.onended = () => {
-        if (gen !== speechGeneration) return;
-        activeAudio = null;
-        if (onDone) onDone();
-        else resetStatusToReady();
-      };
-
-      audio.onerror = () => {
-        if (gen !== speechGeneration) return;
-        activeAudio = null;
-        if (onFail) onFail();
-        else resetStatusToReady();
-      };
-
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          if (gen !== speechGeneration) return;
-          activeAudio = null;
-          if (onFail) onFail();
-          else resetStatusToReady();
-        });
-      }
-    } catch (e) {
-      if (onFail) onFail();
-      else resetStatusToReady();
-    }
-  }
-
-  function playPollyTTS(text, pollyVoice) {
-    const voiceToUse = pollyVoice || CLOUD_JARVIS_VOICE;
-    const chunks = splitIntoSpeechChunks(text, 360);
-    let idx = 0;
-
-    function playNextPollyChunk() {
-      if (idx >= chunks.length) {
-        resetStatusToReady();
-        return;
-      }
-      const pollyUrl = `https://api.streamelements.com/kappa/v2/speech?voice=${voiceToUse}&text=${encodeURIComponent(chunks[idx])}`;
-      playAudioStreamUrl(
-        pollyUrl,
-        () => {
-          idx++;
-          playNextPollyChunk();
-        },
-        () => {
-          // Strict: never degrade to a basic robotic OS voice
-          resetStatusToReady();
-        }
-      );
-    }
-
-    playNextPollyChunk();
+    speakNextChunk();
   }
 
   function speakText(rawText) {
     if (!isTtsEnabled) return;
 
     stopAllSpeech();
+    const myGen = speechGeneration;
 
     const text = cleanTextForSpeech(rawText);
     if (!text) return;
 
-    const trySpeak = (allowWaitForVoices) => {
-      const voice = getSelectedVoice();
-      if (voice) {
-        speakWithSystemTTS(text, voice, true);
-        return;
+    const immediateVoice = getSelectedVoice();
+    if (immediateVoice) {
+      speakWithSystemTTS(text, immediateVoice);
+      return;
+    }
+
+    // Wait up to 1.5s for browser voices (e.g. Microsoft Ryan Online) to finish loading
+    waitForVoices(1500).then(() => {
+      if (myGen !== speechGeneration || !isTtsEnabled) return;
+      const loadedVoice = getSelectedVoice();
+      if (loadedVoice) {
+        speakWithSystemTTS(text, loadedVoice);
+      } else {
+        resetStatusToReady();
       }
-
-      // If browser voices haven't populated yet, wait briefly before routing to Cloud Brian
-      const voices = ("speechSynthesis" in window) ? speechSynthesis.getVoices() : [];
-      if (allowWaitForVoices && !voices.length && ("speechSynthesis" in window)) {
-        setTimeout(() => trySpeak(false), 180);
-        return;
-      }
-
-      // Dedicated Neural Cloud JARVIS Engine: Brian (British Butler)
-      playPollyTTS(text, CLOUD_JARVIS_VOICE);
-    };
-
-    trySpeak(true);
+    });
   }
 
   function resetStatusToReady() {

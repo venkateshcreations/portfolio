@@ -929,6 +929,76 @@ textarea {
   filter: drop-shadow(0 0 35px rgba(59, 130, 246, 0.75));
 }
 
+/* ─── SKETCH-TO-PHOTO CREATIVE REVEAL ANIMATION (CONTINUOUS LOOP) ─── */
+.portrait-morph {
+  overflow: hidden;
+}
+
+.portrait-morph .portrait-sketch {
+  position: relative;
+  z-index: 1;
+  animation: sketchBreath 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.portrait-morph .portrait-real {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  will-change: clip-path, opacity;
+  animation: sketchToPhotoReveal 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes sketchToPhotoReveal {
+  0%, 20% {
+    clip-path: circle(0% at 50% 48%);
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  44%, 72% {
+    clip-path: circle(76% at 50% 50%);
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.25;
+  }
+  94%, 100% {
+    clip-path: circle(0% at 50% 48%);
+    opacity: 0;
+  }
+}
+
+@keyframes sketchBreath {
+  0%, 20% {
+    opacity: 1;
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.28));
+  }
+  44%, 72% {
+    opacity: 0.15;
+  }
+  94%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.28));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-morph .portrait-sketch,
+  .portrait-morph .portrait-real {
+    animation: none !important;
+  }
+  .portrait-morph .portrait-real {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  .portrait-morph .portrait-sketch {
+    opacity: 0 !important;
+  }
+}
+
 .portrait-badge {
   position: absolute;
   display: inline-flex;
@@ -5072,7 +5142,8 @@ textarea {
     line-height: 1.55 !important;
     margin: 0 !important;
   }
-}
+}
+
 
 
 /* ═══════════════════════════════════════════════════
@@ -6189,7 +6260,7 @@ body.explored-page .exp-search-input {
   }
 }
 
-/* ─── SKETCH-TO-PHOTO CREATIVE REVEAL ANIMATION ─── */
+/* ─── SKETCH-TO-PHOTO CREATIVE REVEAL ANIMATION (CONTINUOUS LOOP) ─── */
 .portrait-morph {
   overflow: hidden;
 }
@@ -6197,7 +6268,7 @@ body.explored-page .exp-search-input {
 .portrait-morph .portrait-sketch {
   position: relative;
   z-index: 1;
-  animation: sketchBreath 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: sketchBreath 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .portrait-morph .portrait-real {
@@ -6206,51 +6277,43 @@ body.explored-page .exp-search-input {
   width: 100%;
   height: 100%;
   z-index: 2;
-  will-change: clip-path, opacity, transform;
-  animation: sketchToPhotoReveal 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: clip-path, opacity;
+  animation: sketchToPhotoReveal 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes sketchToPhotoReveal {
-  0%, 14% {
+  0%, 20% {
     clip-path: circle(0% at 50% 48%);
     opacity: 0;
   }
-  20% {
+  26% {
     opacity: 1;
   }
-  36%, 78% {
+  44%, 72% {
     clip-path: circle(76% at 50% 50%);
     opacity: 1;
   }
-  92%, 100% {
+  88% {
+    opacity: 0.25;
+  }
+  94%, 100% {
     clip-path: circle(0% at 50% 48%);
     opacity: 0;
   }
 }
 
 @keyframes sketchBreath {
-  0%, 16% {
+  0%, 20% {
     opacity: 1;
     filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.28));
   }
-  36%, 78% {
+  44%, 72% {
     opacity: 0.15;
   }
-  92%, 100% {
+  94%, 100% {
     opacity: 1;
     filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.28));
   }
-}
-
-.hero-portrait-card:hover .portrait-morph .portrait-real {
-  animation-play-state: paused;
-  clip-path: circle(76% at 50% 50%) !important;
-  opacity: 1 !important;
-}
-
-.hero-portrait-card:hover .portrait-morph .portrait-sketch {
-  animation-play-state: paused;
-  opacity: 0.08 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -391,6 +391,22 @@ window.GARUDA_KNOWLEDGE = [
   },
 
   {
+    keywords: ["vc-wireframer", "wireframer", "wireframe studio", "wireframing"],
+    answer: "VC-WireFramer is Venkatesh's calm, offline studio for thinking in interfaces — featuring 118 precision components, device-ready boards, and clickable prototypes stored in one portable project file.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-WireFramer/" },
+    actionLabel: "Open VC-WireFramer ↗",
+    chips: ["VC-Dashboard Maker", "VC-Animator", "Explored Lab"]
+  },
+
+  {
+    keywords: ["vc-dashboard maker", "vc-dashboard-maker", "dashboard maker", "bi studio", "offline bi"],
+    answer: "VC-Dashboard Maker lets teams design executive dashboards 100% offline — importing CSV, Excel, JSON, SQLite, Parquet, or GeoJSON, running local SQL queries, and publishing standalone HTML, PDF, and PowerPoint decks.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-Dashboard-Maker/" },
+    actionLabel: "Open VC-Dashboard Maker ↗",
+    chips: ["VC-WireFramer", "VC-Animator", "Explored Lab"]
+  },
+
+  {
     keywords: ["vc-ai voice studio", "voice studio", "ai voice studio", "neural voice", "vc voice"],
     answer: "VC-AI Voice Studio is an AI-powered neural voice synthesis and acoustic auditioning lab crafted by Venkatesh. It enables expressive narration generation, cadence and pitch calibration, and studio-grade voice workflows directly in the browser.",
     action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-AI-Voice-Studio/" },

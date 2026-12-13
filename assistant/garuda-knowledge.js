@@ -408,11 +408,11 @@ window.GARUDA_KNOWLEDGE = [
 
   // ─── DESIGN EXPLORATIONS LAB (EXPLORED.HTML) ───
   {
-    keywords: ["explored", "explorations", "prototypes", "video walkthroughs", "experiments", "r&d", "lab", "local ai desktop", "figcraft", "phonon", "pixels", "opendesign", "openwebui"],
-    answer: "Venkatesh maintains a dedicated Design Explorations Lab featuring 10 live interactive prototypes and architectures: Local AI Desktop Workstation, Enterprise Data Visualization, Figcraft MCP Design-to-Code Pipeline, OpenDesign Vector Studio, OpenWebUI Local Intelligence, Phonon Spatial Audio Synthesizer, Pixels Raster Canvas, VC-Record Desktop Studio, VC-AI Voice Studio, and VC-Sortly UX Card Sorting Suite. Each exploration includes high-resolution blueprints and HD video walkthroughs.",
+    keywords: ["explored", "explorations", "prototypes", "video walkthroughs", "experiments", "r&d", "lab", "local ai desktop", "figcraft", "phonon", "pixels", "opendesign", "openwebui", "wireframer", "dashboard maker"],
+    answer: "Venkatesh maintains a dedicated Design Explorations Lab featuring 13 live interactive prototypes and architectures: Local AI Desktop Workstation, Enterprise Data Visualization, Figcraft MCP Design-to-Code Pipeline, OpenDesign Vector Studio, OpenWebUI Local Intelligence, Phonon Spatial Audio Synthesizer, Pixels Raster Canvas, VC-Record Desktop Studio, VC-AI Voice Studio, VC-Sortly, VC-WireFramer, VC-Animator, and VC-Dashboard Maker. Each exploration includes high-resolution blueprints and HD video walkthroughs.",
     action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/portfolio/explored.html" },
     actionLabel: "Open Explored Lab ↗",
-    chips: ["Explored Lab", "VC-AI Voice Studio", "VC-Sortly", "Local AI Desktop"]
+    chips: ["Explored Lab", "VC-WireFramer", "VC-Animator", "VC-Dashboard Maker"]
   },
 
   // ─── THANKS & COURTESY ───

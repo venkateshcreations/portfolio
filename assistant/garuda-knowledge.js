@@ -422,13 +422,29 @@ window.GARUDA_KNOWLEDGE = [
     chips: ["VC-AI Voice Studio", "VC-Canvas Studio", "Explored Lab", "Open Source"]
   },
 
+  {
+    keywords: ["vc-prodboard", "prodboard", "product board", "roadmap workspace"],
+    answer: "VC-ProdBoard is Venkatesh's calm, structured product strategy and visual roadmap workspace — featuring Kanban, roadmap, and priority matrix views with local-first persistence.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-ProdBoard/" },
+    actionLabel: "Open VC-ProdBoard ↗",
+    chips: ["VC-VideoEditor", "VC-Canvas Studio", "Explored Lab"]
+  },
+
+  {
+    keywords: ["vc-videoeditor", "vc-video-editor", "video editor", "timeline studio"],
+    answer: "VC-VideoEditor is an offline-first, browser-native multi-track video editing studio crafted by Venkatesh — offering timeline trimming, layering, transitions, and local export with zero cloud upload.",
+    action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/VC-Video-Editor/" },
+    actionLabel: "Open VC-VideoEditor ↗",
+    chips: ["VC-ProdBoard", "VC-Animator", "Explored Lab"]
+  },
+
   // ─── DESIGN EXPLORATIONS LAB (EXPLORED.HTML) ───
   {
-    keywords: ["explored", "explorations", "prototypes", "video walkthroughs", "experiments", "r&d", "lab", "local ai desktop", "figcraft", "phonon", "pixels", "opendesign", "openwebui", "wireframer", "dashboard maker"],
-    answer: "Venkatesh maintains a dedicated Design Explorations Lab featuring 13 live interactive prototypes and architectures: Local AI Desktop Workstation, Enterprise Data Visualization, Figcraft MCP Design-to-Code Pipeline, OpenDesign Vector Studio, OpenWebUI Local Intelligence, Phonon Spatial Audio Synthesizer, Pixels Raster Canvas, VC-Record Desktop Studio, VC-AI Voice Studio, VC-Sortly, VC-WireFramer, VC-Animator, and VC-Dashboard Maker. Each exploration includes high-resolution blueprints and HD video walkthroughs.",
+    keywords: ["explored", "explorations", "prototypes", "video walkthroughs", "experiments", "r&d", "lab", "local ai desktop", "figcraft", "phonon", "pixels", "opendesign", "openwebui", "wireframer", "dashboard maker", "prodboard", "videoeditor"],
+    answer: "Venkatesh maintains a dedicated Design Explorations Lab featuring 15 live interactive prototypes and architectures: Local AI Desktop Workstation, Enterprise Data Visualization, Figcraft MCP Design-to-Code Pipeline, OpenDesign Vector Studio, OpenWebUI Local Intelligence, Phonon Spatial Audio Synthesizer, Pixels Raster Canvas, VC-Record Desktop Studio, VC-AI Voice Studio, VC-Sortly, VC-WireFramer, VC-Animator, VC-Dashboard Maker, VC-VideoEditor, and VC-ProdBoard. Each exploration includes high-resolution blueprints and HD video walkthroughs.",
     action: { type: "OPEN_EXTERNAL_URL", url: "https://venkateshcreations.github.io/portfolio/explored.html" },
     actionLabel: "Open Explored Lab ↗",
-    chips: ["Explored Lab", "VC-WireFramer", "VC-Animator", "VC-Dashboard Maker"]
+    chips: ["Explored Lab", "VC-ProdBoard", "VC-VideoEditor", "VC-Dashboard Maker"]
   },
 
   // ─── THANKS & COURTESY ───

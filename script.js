@@ -921,9 +921,12 @@ if (canvas) {
       b.draw();
     });
 
-    // 4. Draw Airplane
-    airplane.update();
-    airplane.draw();
+    // 4. Draw Airplane (Held & hidden for now)
+    const SHOW_AIRPLANE = false;
+    if (SHOW_AIRPLANE && airplane) {
+      airplane.update();
+      airplane.draw();
+    }
 
     // 5. Update and Draw Thunder (in dark mode only)
     if (theme === 'dark') {

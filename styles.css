@@ -6871,3 +6871,315 @@ body.explored-page .exp-search-input {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════
+   FOOTER LANDMARK SIGN — "I ❤️ VC" ILLUMINATED 3D MONUMENT
+   ═══════════════════════════════════════════════════ */
+.footer-landmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 16px 24px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.landmark-sign {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 22px 0;
+  user-select: none;
+  cursor: default;
+}
+
+.landmark-letters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  position: relative;
+  z-index: 2;
+  padding-bottom: 4px;
+}
+
+.landmark-char {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #94a3b8,
+    0 3px 0 #64748b,
+    0 4px 0 #475569,
+    0 0 14px rgba(255, 255, 255, 0.65),
+    0 0 32px rgba(191, 219, 254, 0.35);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.35s ease;
+}
+
+.landmark-sign:hover .landmark-char {
+  transform: translateY(-2px);
+  text-shadow:
+    0 1px 0 #e2e8f0,
+    0 2px 0 #94a3b8,
+    0 3px 0 #64748b,
+    0 4px 0 #475569,
+    0 0 20px rgba(255, 255, 255, 0.9),
+    0 0 42px rgba(96, 165, 250, 0.55);
+}
+
+.landmark-heart-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform: translateY(1px);
+}
+
+.landmark-heart {
+  width: clamp(2.6rem, 5.6vw, 3.9rem);
+  height: clamp(2.6rem, 5.6vw, 3.9rem);
+  color: #ff1e42;
+  filter:
+    drop-shadow(0 2px 0 #991b1b)
+    drop-shadow(0 0 10px rgba(255, 30, 66, 0.9))
+    drop-shadow(0 0 26px rgba(255, 30, 66, 0.55));
+  animation: landmarkHeartbeat 2.4s ease-in-out infinite;
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.landmark-sign:hover .landmark-heart {
+  filter:
+    drop-shadow(0 2px 0 #991b1b)
+    drop-shadow(0 0 16px rgba(255, 30, 66, 1))
+    drop-shadow(0 0 38px rgba(255, 30, 66, 0.85));
+}
+
+@keyframes landmarkHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter:
+      drop-shadow(0 2px 0 #991b1b)
+      drop-shadow(0 0 10px rgba(255, 30, 66, 0.88))
+      drop-shadow(0 0 24px rgba(255, 30, 66, 0.5));
+  }
+  18% {
+    transform: scale(1.09);
+    filter:
+      drop-shadow(0 2px 0 #991b1b)
+      drop-shadow(0 0 16px rgba(255, 30, 66, 1))
+      drop-shadow(0 0 36px rgba(255, 30, 66, 0.8));
+  }
+  32% {
+    transform: scale(1.02);
+  }
+  46% {
+    transform: scale(1.07);
+    filter:
+      drop-shadow(0 2px 0 #991b1b)
+      drop-shadow(0 0 14px rgba(255, 30, 66, 0.95))
+      drop-shadow(0 0 32px rgba(255, 30, 66, 0.72));
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+/* Architectural Steel Rail & Support Legs */
+.landmark-rail {
+  width: 108%;
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.25), #475569 15%, #64748b 50%, #475569 85%, rgba(148, 163, 184, 0.25));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12%;
+  z-index: 2;
+}
+
+.landmark-leg {
+  width: 4px;
+  height: 11px;
+  background: linear-gradient(180deg, #475569, #1e293b);
+  border-radius: 0 0 2px 2px;
+  transform: translateY(4px);
+}
+
+.landmark-floor-glow {
+  width: 96%;
+  height: 16px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 30, 66, 0.32) 0%, rgba(255, 255, 255, 0.14) 38%, transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.landmark-caption {
+  margin-top: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.78;
+}
+
+/* Light Mode Calibration */
+[data-theme="light"] .footer-landmark-wrap {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .landmark-char {
+  color: #0f172a;
+  text-shadow:
+    0 1px 0 #334155,
+    0 2px 0 #475569,
+    0 3px 0 #64748b,
+    0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] .landmark-sign:hover .landmark-char {
+  text-shadow:
+    0 1px 0 #1e293b,
+    0 2px 0 #334155,
+    0 3px 0 #475569,
+    0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+[data-theme="light"] .landmark-rail {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.15), #334155 15%, #475569 50%, #334155 85%, rgba(15, 23, 42, 0.15));
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] .landmark-floor-glow {
+  background: radial-gradient(ellipse at center, rgba(255, 30, 66, 0.24) 0%, rgba(15, 23, 42, 0.08) 45%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landmark-heart {
+    animation: none !important;
+  }
+}
+
+/* Larger Monument Scale for "I ❤️ VC" Landmark Sign */
+.footer-landmark-wrap {
+  padding: 38px 16px 32px;
+}
+
+.landmark-letters {
+  gap: clamp(16px, 3vw, 28px);
+  padding-bottom: 6px;
+}
+
+.landmark-char {
+  font-size: clamp(4rem, 9vw, 6.6rem);
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #94a3b8,
+    0 3px 0 #64748b,
+    0 4px 0 #475569,
+    0 5px 0 #334155,
+    0 6px 0 #1e293b,
+    0 0 18px rgba(255, 255, 255, 0.72),
+    0 0 42px rgba(191, 219, 254, 0.42);
+}
+
+.landmark-heart {
+  width: clamp(4.2rem, 9.2vw, 6.8rem);
+  height: clamp(4.2rem, 9.2vw, 6.8rem);
+}
+
+.landmark-rail {
+  height: 7px;
+}
+
+.landmark-leg {
+  width: 6px;
+  height: 15px;
+  transform: translateY(5px);
+}
+
+.landmark-floor-glow {
+  height: 24px;
+  margin-top: 8px;
+}
+
+.landmark-caption {
+  margin-top: 10px;
+  font-size: 0.74rem;
+}
+
+[data-theme="light"] .landmark-char {
+  text-shadow:
+    0 1px 0 #334155,
+    0 2px 0 #475569,
+    0 3px 0 #64748b,
+    0 4px 0 #94a3b8,
+    0 10px 22px rgba(15, 23, 42, 0.22);
+}
+
+/* True City-Landmark Monument Scale for "I ❤️ VC" */
+.footer-landmark-wrap {
+  padding: 52px 16px 40px;
+}
+
+.landmark-sign {
+  max-width: 100%;
+  padding: 12px 24px 0;
+}
+
+.landmark-letters {
+  gap: clamp(18px, 4vw, 46px);
+  padding-bottom: 10px;
+}
+
+.landmark-char {
+  font-size: clamp(5.5rem, 15vw, 11.5rem);
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #94a3b8,
+    0 4px 0 #64748b,
+    0 6px 0 #475569,
+    0 8px 0 #334155,
+    0 10px 0 #1e293b,
+    0 0 24px rgba(255, 255, 255, 0.78),
+    0 0 56px rgba(191, 219, 254, 0.45);
+}
+
+.landmark-heart {
+  width: clamp(5.8rem, 15.5vw, 12rem);
+  height: clamp(5.8rem, 15.5vw, 12rem);
+}
+
+.landmark-rail {
+  height: 10px;
+  border-radius: 6px;
+}
+
+.landmark-leg {
+  width: 9px;
+  height: 22px;
+  transform: translateY(7px);
+}
+
+.landmark-floor-glow {
+  height: 36px;
+  margin-top: 12px;
+  filter: blur(12px);
+}
+
+.landmark-caption {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
